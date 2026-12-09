@@ -1,97 +1,54 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#071426">
-  <meta name="description" content="OneNet — پنل هوشمند مدیریت سرویس‌های اینترنتی">
-  <title>OneNet | پنل کاربری</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/app.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="./config.js"></script>
-</head>
-<body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="OneNet"><span class="brand-mark"><i></i><i></i><i></i></span><span>ONE<span class="brand-light">NET</span><small>SMART CONNECTIVITY</small></span></a>
-      <button class="avatar" id="profileBtn" aria-label="پروفایل"><span id="avatarLetter">U</span></button>
-    </header>
-
-    <main>
-      <section class="view active" id="homeView">
-        <div class="welcome-row"><div><p class="eyebrow">پنل اختصاصی OneNet</p><h1>سلام، <span id="userName">کاربر عزیز</span></h1><p class="muted">اتصال هوشمند، مدیریت آسان</p></div><div class="status-pill"><span></span> آنلاین</div></div>
-        <article class="balance-card">
-          <div class="card-orbit orbit-one"></div><div class="card-orbit orbit-two"></div>
-          <div class="balance-head"><span>اعتبار کیف پول</span><span class="wallet-symbol">◈</span></div>
-          <div class="balance-value" id="walletBalance">— <small>تومان</small></div>
-          <div class="balance-foot"><span>موجودی حساب OneNet</span><button class="text-action" data-go="wallet">جزئیات <b>←</b></button></div>
-        </article>
-        <div class="section-heading"><div><p class="eyebrow">خدمات شما</p><h2>دسترسی سریع</h2></div></div>
-        <div class="quick-grid">
-          <button class="quick-tile" data-go="catalog"><span class="tile-icon cyan">＋</span><b>خرید سرویس</b><small>مشاهده بسته‌ها</small></button>
-          <button class="quick-tile" data-go="services"><span class="tile-icon blue">⌁</span><b>سرویس‌های من</b><small>مدیریت اتصال‌ها</small></button>
-          <button class="quick-tile" data-go="orders"><span class="tile-icon violet">▤</span><b>سفارش‌ها</b><small>پیگیری وضعیت</small></button>
-          <button class="quick-tile" data-go="support"><span class="tile-icon silver">✳</span><b>پشتیبانی</b><small>ارتباط با تیم</small></button>
-        </div>
-        <div class="section-heading"><div><p class="eyebrow">آخرین فعالیت</p><h2>سفارش‌های اخیر</h2></div><button class="link-action" data-go="orders">همه سفارش‌ها</button></div>
-        <div id="recentOrders" class="stack-list"><div class="empty-state">برای نمایش اطلاعات، Mini App را از داخل ربات OneNet باز کنید.</div></div>
-      </section>
-
-      <section class="view" id="catalogView">
-        <div class="page-heading"><p class="eyebrow">فروشگاه OneNet</p><h1>انتخاب سرویس</h1><p class="muted">بسته مناسب اتصال خود را انتخاب کنید.</p></div>
-        <div class="filter-row"><button class="filter-chip selected" data-filter="all">همه</button><button class="filter-chip" data-filter="v2ray">V2Ray</button><button class="filter-chip" data-filter="openvpn">OpenVPN</button><button class="filter-chip" data-filter="cisco">Cisco</button></div>
-        <div id="productList" class="product-list"><div class="empty-state">در حال دریافت فهرست محصولات…</div></div>
-      </section>
-
-      <section class="view" id="servicesView">
-        <div class="page-heading"><p class="eyebrow">اشتراک‌های فعال</p><h1>سرویس‌های من</h1><p class="muted">اطلاعات و وضعیت سرویس‌های خریداری‌شده</p></div>
-        <div id="servicesList" class="stack-list"><div class="empty-state">برای دریافت سرویس‌ها وارد Mini App شوید.</div></div>
-      </section>
-
-      <section class="view" id="ordersView">
-        <div class="page-heading"><p class="eyebrow">تاریخچه خرید</p><h1>سفارش‌های من</h1><p class="muted">وضعیت سفارش‌ها و پرداخت‌ها</p></div>
-        <div id="ordersList" class="stack-list"><div class="empty-state">در حال دریافت سفارش‌ها…</div></div>
-      </section>
-
-      <section class="view" id="walletView">
-        <div class="page-heading"><p class="eyebrow">مدیریت مالی</p><h1>کیف پول</h1><p class="muted">موجودی و گردش حساب</p></div>
-        <article class="mini-balance"><span>موجودی قابل استفاده</span><strong id="walletPageBalance">— تومان</strong></article>
-        <div class="section-heading"><div><p class="eyebrow">تراکنش‌ها</p><h2>گردش حساب</h2></div></div>
-        <div id="transactionsList" class="stack-list"><div class="empty-state">تراکنشی برای نمایش وجود ندارد.</div></div>
-      </section>
-
-      <section class="view" id="supportView">
-        <div class="page-heading"><p class="eyebrow">همراه شما هستیم</p><h1>پشتیبانی</h1><p class="muted">برای پیگیری درخواست‌ها با تیم OneNet در ارتباط باشید.</p></div>
-        <div class="support-card"><span class="support-icon">✳</span><h2>نیاز به راهنمایی دارید؟</h2><p>گفت‌وگو با پشتیبانی از طریق سامانه پشتیبانی OneNet انجام می‌شود.</p><button class="primary-btn" id="supportStart">مشاهده درخواست‌ها <span>←</span></button></div>
-      </section>
-
-      <section class="view" id="profileView">
-        <div class="page-heading"><p class="eyebrow">حساب کاربری</p><h1>پروفایل من</h1></div>
-        <div class="profile-card"><div class="profile-avatar" id="profileLetter">U</div><h2 id="profileName">کاربر OneNet</h2><p class="muted" id="telegramId">شناسه تلگرام پس از ورود نمایش داده می‌شود</p><span class="role-tag" id="userRole">کاربر</span></div>
-        <div class="info-row"><span>نام کاربری</span><b id="profileUsername">—</b></div>
-        <div class="info-row"><span>وضعیت اتصال</span><b class="good-text">امن و متصل</b></div>
-      </section>
-
-      <section class="view" id="adminView">
-        <div class="page-heading"><p class="eyebrow">مدیریت OneNet</p><h1>داشبورد مدیریت</h1><p class="muted">نمای کلی عملکرد سامانه</p></div>
-        <div id="adminStats" class="stats-grid"><div class="stat-card"><small>کاربران</small><strong>—</strong></div><div class="stat-card"><small>سفارش‌ها</small><strong>—</strong></div><div class="stat-card"><small>در انتظار بررسی</small><strong>—</strong></div></div>
-        <div class="notice">پنل مدیریتی فقط برای نقش‌های مجاز API نمایش داده می‌شود. عملیات حساس باید از سمت سرور تأیید شوند.</div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="ناوبری اصلی">
-      <button class="nav-item active" data-go="home"><span>⌂</span><small>خانه</small></button>
-      <button class="nav-item" data-go="catalog"><span>▦</span><small>فروشگاه</small></button>
-      <button class="nav-item" data-go="services"><span>⌁</span><small>سرویس‌ها</small></button>
-      <button class="nav-item" data-go="wallet"><span>◈</span><small>کیف پول</small></button>
-      <button class="nav-item" data-go="profile"><span>◎</span><small>حساب</small></button>
-    </nav>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="./assets/app.js"></script>
-</body>
-</html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426"><meta name="description" content="پنل هوشمند OneNet">
+<title>OneNet | پنل هوشمند</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#061222;--panel:#102943;--line:#8fbede20;--text:#edf7ff;--muted:#91a9bd;--cyan:#36e0dc;--blue:#278cff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% -5%,#1c72ba40,transparent 38%),radial-gradient(ellipse at 0 40%,#15bebe12,transparent 35%),var(--bg);color:var(--text);font:14px 'Vazirmatn',Tahoma,sans-serif;padding-bottom:90px}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:620px;margin:auto;padding:18px 16px}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#36e0dc,#2478d8);color:#041525;font-weight:900;font-size:20px;box-shadow:0 8px 26px #1a9cbb55}.brand strong{display:block;font-size:17px}.brand small{color:var(--muted);font-size:10px}.icon{border:1px solid var(--line);border-radius:13px;background:#10243a;color:#cde4f4;width:40px;height:40px;font-size:19px}
+.hero{padding:23px;border-radius:26px;background:linear-gradient(125deg,#123b62,#102b4b 55%,#0c5864);border:1px solid #6ccfe333;box-shadow:0 18px 44px #0005;margin-bottom:16px}.eyebrow{font-size:11px;color:#a8e8ed}.hero h1{font-size:24px;line-height:1.55;margin:7px 0}.hero p{color:#c0d8e9;font-size:12px;margin:0 0 16px}.pill{display:inline-block;border:1px solid #8ce9df55;background:#0a374c88;color:#a9f5e9;padding:6px 11px;border-radius:99px;font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.stat,.card{background:linear-gradient(145deg,#122b43f0,#0a1b2ef0);border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:0 12px 28px #0002}.stat label{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:21px;margin-top:10px}.stat small{color:var(--muted);font-size:10px}
+.head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 12px}.head h2{font-size:15px;margin:0}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick button{border:1px solid var(--line);border-radius:16px;background:#0d2238;color:#d9ecf8;padding:13px 3px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:10px}.quick b{font-size:20px;color:var(--cyan)}
+.page{display:none}.page.active{display:block;animation:fade .2s ease}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.title{margin:8px 2px 17px}.title h1{font-size:21px;margin:0 0 4px}.title p,.muted{color:var(--muted);font-size:11px}.list{display:grid;gap:10px}.item{display:flex;align-items:center;gap:11px;padding:13px;border-radius:17px;background:#0d2238;border:1px solid var(--line)}.symbol{width:44px;height:44px;flex:none;border-radius:14px;background:linear-gradient(145deg,#1b6d91,#16416a);display:grid;place-items:center;color:#a9f5ef;font-size:20px}.grow{flex:1;min-width:0}.grow strong{display:block;font-size:12px}.grow small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.price{color:#b4f3e7;font-weight:700;font-size:11px;white-space:nowrap}.notice{border:1px solid #e8b65b33;background:#4b381c44;color:#f6d79d;padding:12px;border-radius:15px;font-size:11px;line-height:1.9;margin-top:13px}.empty{text-align:center;padding:27px 15px;color:var(--muted);border:1px dashed #52718a55;border-radius:18px;font-size:12px;line-height:2}.empty b{display:block;font-size:25px;color:#6b91a9}.search{width:100%;border:1px solid var(--line);border-radius:14px;background:#0c2035;color:white;padding:13px;font:inherit;margin-bottom:13px}.status{font-size:10px;border-radius:30px;padding:5px 8px;background:#183c3c;color:#8ce5c7;white-space:nowrap}
+.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#071526ed;backdrop-filter:blur(18px);border-top:1px solid var(--line)}.nav{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.nav button{border:0;background:none;color:#829caf;border-radius:13px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px}.nav button b{font-size:19px;font-weight:400}.nav button.active{background:#12354c;color:var(--cyan)}.footer{text-align:center;color:#58748b;font-size:10px;margin:25px 0 5px}button:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body><main class="shell">
+<header class="top"><div class="brand"><div class="logo">N</div><div><strong>OneNet</strong><small>SMART CONNECTION</small></div></div><button class="icon" id="refresh" aria-label="بروزرسانی">↻</button></header>
+<section class="page active" id="home"><div class="hero"><div class="eyebrow">پنل اختصاصی OneNet</div><h1 id="welcome">اتصال هوشمند،<br>تجربه‌ای مطمئن‌تر.</h1><p>مدیریت سرویس‌ها و حساب کاربری در یک نگاه</p><span class="pill">✦ سریع · امن · هوشمند</span></div>
+<div class="grid"><div class="stat"><label>موجودی کیف پول</label><strong id="balance">—</strong><small>تومان</small></div><div class="stat"><label>سرویس‌های فعال</label><strong id="active">—</strong><small>سرویس فعال</small></div></div>
+<div class="head"><h2>دسترسی سریع</h2></div><div class="quick"><button data-go="catalog"><b>▦</b>خرید سرویس</button><button data-go="services"><b>⌁</b>سرویس‌ها</button><button data-go="wallet"><b>◉</b>کیف پول</button><button data-go="support"><b>✉</b>پشتیبانی</button></div>
+<div class="head"><h2>آخرین سفارش‌ها</h2><button class="muted" data-go="orders">مشاهده همه</button></div><div id="home-orders" class="list"><div class="empty"><b>◌</b>پس از اتصال حساب، سفارش‌ها نمایش داده می‌شوند.</div></div><div class="notice">قیمت نهایی و موجودی فقط از سرور OneNet دریافت می‌شود. هیچ پرداختی در مرورگر تأیید نخواهد شد.</div></section>
+<section class="page" id="catalog"><div class="title"><h1>فروشگاه سرویس‌ها</h1><p>بسته مناسب خودت را انتخاب کن.</p></div><input id="search" class="search" placeholder="جست‌وجوی سرویس…"><div id="products" class="list"><div class="empty"><b>▦</b>فهرست محصولات پس از اتصال API بارگذاری می‌شود.</div></div><div class="notice">ثبت سفارش و پرداخت پس از تکمیل مسیر امن خرید در API فعال می‌شود.</div></section>
+<section class="page" id="services"><div class="title"><h1>سرویس‌های من</h1><p>وضعیت و اطلاعات اتصال سرویس‌ها</p></div><div id="services-list" class="list"><div class="empty"><b>⌁</b>هنوز اطلاعاتی دریافت نشده است.</div></div></section>
+<section class="page" id="wallet"><div class="title"><h1>کیف پول</h1><p>موجودی و گردش حساب شما</p></div><div class="card"><span class="muted">موجودی قابل استفاده</span><strong id="wallet-balance" style="display:block;font-size:28px;margin:8px 0">—</strong><small class="muted">تومان</small></div><div class="head"><h2>تراکنش‌های اخیر</h2></div><div id="transactions" class="list"><div class="empty">تراکنشی برای نمایش وجود ندارد.</div></div><div class="notice">شارژ کیف پول پس از اتصال فرآیند امن پرداخت فعال می‌شود.</div></section>
+<section class="page" id="orders"><div class="title"><h1>سفارش‌های من</h1><p>پیگیری وضعیت سفارش‌ها</p></div><div id="orders-list" class="list"><div class="empty">در حال دریافت سفارش‌ها…</div></div></section>
+<section class="page" id="support"><div class="title"><h1>مرکز پشتیبانی</h1><p>گفت‌وگو با تیم پشتیبانی OneNet</p></div><div id="threads" class="list"><div class="empty">برای مشاهده گفت‌وگوها وارد حساب شوید.</div></div><div class="card" style="margin-top:12px"><strong>پیام جدید</strong><div style="display:flex;gap:8px;margin-top:10px"><input id="message" class="search" style="margin:0" placeholder="پیام خود را بنویسید…"><button id="send" class="pill">ارسال</button></div></div></section>
+<section class="page" id="account"><div class="title"><h1>حساب کاربری</h1><p>اطلاعات و سطح دسترسی</p></div><div class="item"><div class="symbol">♙</div><div class="grow"><strong id="account-name">کاربر OneNet</strong><small id="account-id">شناسه تلگرام پس از ورود نمایش داده می‌شود</small></div></div><div class="head"><h2>پنل‌های اختصاصی</h2></div><div id="role-links" class="list"><div class="empty">پنل فروشنده و مدیریت فقط برای نقش‌های مجاز نمایش داده می‌شود.</div></div><div class="head"><h2>وضعیت اتصال</h2></div><div class="item"><div class="grow"><strong>سرور OneNet</strong><small id="connection">آدرس API هنوز تنظیم نشده است.</small></div><span class="status" id="connection-status">آماده‌سازی</span></div></section>
+<section class="page" id="reseller"><div class="title"><h1>پنل فروشنده</h1><p>مشتریان و عملکرد فروش</p></div><div class="grid"><div class="stat"><label>مشتریان</label><strong id="customer-count">—</strong></div><div class="stat"><label>سفارش‌ها</label><strong id="reseller-order-count">—</strong></div></div><div class="head"><h2>مشتریان</h2></div><div id="customers" class="list"></div><div class="head"><h2>کمیسیون‌ها</h2></div><div id="commissions" class="list"></div></section>
+<section class="page" id="admin"><div class="title"><h1>مدیریت OneNet</h1><p>نمای کلی سامانه</p></div><div class="grid"><div class="stat"><label>کاربران</label><strong id="admin-users">—</strong></div><div class="stat"><label>سفارش‌ها</label><strong id="admin-orders">—</strong></div><div class="stat"><label>در انتظار بررسی</label><strong id="admin-pending">—</strong></div><div class="stat"><label>موجودی</label><strong id="admin-stock">—</strong></div></div><div class="head"><h2>آخرین سفارش‌ها</h2></div><div id="admin-order-list" class="list"></div><div class="notice">عملیات حساس مدیریتی تا تعریف endpointهای مجاز و ثبت audit فعال نیست.</div></section>
+<div class="footer">ONENET · SECURE SERVICE MANAGEMENT</div></main>
+<nav class="bottom"><div class="nav"><button class="active" data-page="home"><b>⌂</b>خانه</button><button data-page="catalog"><b>▦</b>فروشگاه</button><button data-page="services"><b>⌁</b>سرویس‌ها</button><button data-page="wallet"><b>◉</b>کیف پول</button><button data-page="account"><b>♙</b>حساب</button></div></nav>
+<script>
+window.ONENET_CONFIG=window.ONENET_CONFIG||{API_BASE_URL:""};
+(()=>{const tg=window.Telegram?.WebApp,$=id=>document.getElementById(id),state={token:null,user:null,products:[],initData:tg?.initData||""},base=(window.ONENET_CONFIG.API_BASE_URL||"").replace(/\/$/,"");if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#071426");tg.setBackgroundColor("#061222")}catch(e){}}
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n||0).toLocaleString("fa-IR"),status=s=>({active:"فعال",expired:"منقضی",revoked:"لغو شده",suspended:"معلق",pending_payment:"در انتظار پرداخت",waiting_review:"در انتظار بررسی",paid_waiting_stock:"در انتظار موجودی",approved:"تأیید شده",fulfilled:"تکمیل شده",rejected:"رد شده",cancelled:"لغو شده",delivery_failed:"خطای تحویل"}[s]||s||"نامشخص");
+async function api(path,opt={}){if(!base)throw Error("آدرس API اختصاصی OneNet تنظیم نشده است");let h={Accept:"application/json",...(opt.headers||{})};if(state.token)h.Authorization="Bearer "+state.token;let r=await fetch(base+path,{...opt,headers:h}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||d.message||("HTTP "+r.status));return d}
+function arr(d,k){return Array.isArray(d)?d:(d[k]||d.items||[])}
+function renderRows(a,target){$(target).innerHTML=a.length?a.map(x=>'<div class="item"><div class="symbol">◈</div><div class="grow"><strong>'+safe(x.product_name_snapshot||x.product_name||x.name||("سفارش #"+(x.public_id||x.id)))+'</strong><small>'+safe(x.description||x.expires_at||x.created_at||"")+'</small></div><span class="status">'+safe(status(x.status))+'</span></div>').join(""):'<div class="empty">موردی برای نمایش وجود ندارد.</div>'}
+async function auth(){if(!state.initData){$("connection").textContent="این Mini App باید از داخل ربات تلگرام OneNet باز شود.";return false}let d=await api("/auth/telegram",{method:"POST",headers:{"X-Telegram-Init-Data":state.initData}});state.token=d.access_token||d.token;state.user=d.user;if(!state.token)throw Error("توکن نشست دریافت نشد");let name=[state.user?.first_name,state.user?.last_name].filter(Boolean).join(" ")||state.user?.username||"کاربر OneNet";$("welcome").textContent="خوش آمدی، "+name;$("account-name").textContent=name;$("account-id").textContent=state.user?.telegram_id?"شناسه تلگرام: "+state.user.telegram_id:"حساب تلگرام متصل است";$("connection").textContent="اتصال امن برقرار است";$("connection-status").textContent="متصل";return true}
+async function home(){let [w,s,o]=await Promise.all([api("/me/wallet"),api("/me/services"),api("/me/orders")]),bal=w.balance??w.wallet?.balance??0;$("balance").textContent=num(bal);$("wallet-balance").textContent=num(bal);$("active").textContent=num(arr(s,"services").filter(x=>x.status==="active").length);renderRows(arr(o,"orders").slice(0,4),"home-orders")}
+async function catalog(){let d=await api("/catalog/products");state.products=arr(d,"products");paintProducts()}
+function paintProducts(){let q=$("search").value.toLowerCase(),a=state.products.filter(p=>(p.name||"").toLowerCase().includes(q));$("products").innerHTML=a.length?a.map(p=>'<div class="item"><div class="symbol">◈</div><div class="grow"><strong>'+safe(p.name)+'</strong><small>'+safe(p.description||((p.duration_days||"")+" روزه"))+' · موجودی '+num(p.available_stock??0)+'</small></div><span class="price">'+num(p.effective_price??p.retail_price)+' تومان</span></div>').join(""):'<div class="empty">محصولی پیدا نشد.</div>'}
+$("search").addEventListener("input",paintProducts);
+async function wallet(){let w=await api("/me/wallet");$("wallet-balance").textContent=num(w.balance??w.wallet?.balance??0);let a=w.transactions||[];$("transactions").innerHTML=a.length?a.map(t=>'<div class="item"><div class="grow"><strong>'+safe(t.description||t.transaction_type||"تراکنش")+'</strong><small>'+safe(t.created_at||"")+'</small></div><b>'+num(t.amount)+'</b></div>').join(""):'<div class="empty">تراکنشی ثبت نشده است.</div>'}
+async function services(){renderRows(arr(await api("/me/services"),"services"),"services-list")}
+async function orders(){renderRows(arr(await api("/me/orders"),"orders"),"orders-list")}
+async function support(){let a=arr(await api("/me/support/threads"),"threads");$("threads").innerHTML=a.length?a.map(t=>'<div class="item"><div class="grow"><strong>'+safe(t.subject||("گفت‌وگو #"+t.id))+'</strong><small>'+safe(t.status||"")+'</small></div></div>').join(""):'<div class="empty">گفت‌وگویی ثبت نشده است.</div>'}
+$("send").addEventListener("click",async()=>{let message=$("message").value.trim();if(!message)return;try{await api("/me/support/threads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});$("message").value="";await support()}catch(e){alert("ارسال پیام انجام نشد: "+e.message)}});
+async function reseller(){let [c,o,k]=await Promise.all([api("/reseller/customers"),api("/reseller/orders"),api("/reseller/commissions")]),cs=arr(c,"customers"),os=arr(o,"orders"),ks=arr(k,"commissions");$("customer-count").textContent=num(cs.length);$("reseller-order-count").textContent=num(os.length);renderRows(cs,"customers");renderRows(ks,"commissions")}
+async function admin(){let [d,u,o,s]=await Promise.all([api("/admin/dashboard"),api("/admin/users"),api("/admin/orders"),api("/admin/stock")]),us=arr(u,"users"),os=arr(o,"orders");$("admin-users").textContent=num(d.users_count??us.length);$("admin-orders").textContent=num(d.orders_count??os.length);$("admin-pending").textContent=num(d.pending_orders??os.filter(x=>["pending_payment","waiting_review","paid_waiting_stock"].includes(x.status)).length);$("admin-stock").textContent=num(d.available_stock??arr(s,"items").length);renderRows(os.slice(0,8),"admin-order-list")}
+const loaders={home,catalog,services,wallet,orders,support,reseller,admin};function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"});if(state.token&&loaders[page])loaders[page]().catch(e=>console.warn(e))}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));async function refresh(){if(!base){$("connection").textContent="آدرس API اختصاصی OneNet هنوز در تنظیمات ثبت نشده است.";return}try{if(await auth())await Promise.all([home(),catalog(),services()])}catch(e){$("connection").textContent=e.message;console.warn(e)}}$("refresh").onclick=refresh;window.OneNetApp={go,refresh};refresh()})();
+</script></body></html>
