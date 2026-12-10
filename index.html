@@ -117,7 +117,7 @@ box.innerHTML='<div style="max-width:560px;margin:12px auto;background:#102943;b
 document.body.appendChild(box);
 const copy=async v=>{try{await navigator.clipboard.writeText(v)}catch(e){let t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}};
 if(link){document.getElementById("delivery-copy-link").onclick=()=>copy(link);const q=document.getElementById("delivery-qr");if(qr&&window.QRCode&&link.length<2800)new QRCode(q,{text:link,width:210,height:210,correctLevel:QRCode.CorrectLevel.M});else q.textContent="برای این نوع سرویس QR قابل نمایش نیست؛ لینک را کپی کن."}
-document.getElementById("delivery-account").onclick=()=>{box.remove();go("account");setTimeout(()=>{let el=document.getElementById("service-"+x.id);if(el){go("home");setTimeout(()=>document.getElementById("service-"+x.id)?.scrollIntoView({behavior:"smooth",block:"center"}),180)}},100)};
+document.getElementById("delivery-account").onclick=()=>{box.remove();go("account");setTimeout(()=>document.getElementById("account-services-list")?.scrollIntoView({behavior:"smooth",block:"start"}),180)};
 document.getElementById("delivery-guide").onclick=()=>{box.remove();go("home");setTimeout(()=>document.querySelector(".guide-grid")?.scrollIntoView({behavior:"smooth",block:"start"}),200)};
 document.getElementById("delivery-close").onclick=()=>box.remove();
 }
