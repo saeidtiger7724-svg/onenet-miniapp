@@ -64,6 +64,38 @@ button.home-services-shortcut{
   color:#8ce9e2;
   line-height:1;
 }
+/* Simple, separated service information cards */
+.service-card{padding:13px!important;border-radius:16px!important;display:block}
+.service-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.service-card-head>strong{font-size:13px;line-height:1.6}
+.service-card .date-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.service-card .date-box{padding:9px 10px;border-radius:11px;min-width:0}
+.service-card .date-box .date-label{font-size:10px;margin-bottom:4px}
+.service-card .date-box .date-value{font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.service-card .date-box .date-sub,.service-card .date-box .date-time{font-size:10px;line-height:1.5}
+.service-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0 12px}
+.service-stat{min-width:0;padding:9px 7px;border:1px solid var(--line);border-radius:11px;background:#102a40;text-align:center}
+.service-stat span,.service-stat b{display:block}
+.service-stat span{font-size:10px;color:var(--muted);margin-bottom:5px}
+.service-stat b{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.service-section{margin-top:11px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0d2438}
+.service-section h4{font-size:11px;margin:0 0 8px;color:#a9e8e2}
+.service-section p{font-size:11px;line-height:1.8;margin:5px 0}
+.service-card .credential-row{gap:7px;padding:7px 0}
+.service-card .credential-row span{font-size:10px;color:var(--muted);white-space:nowrap}
+.service-card .credential-row code{font-size:11px;min-width:0;overflow-wrap:anywhere}
+.service-card .credential-row .buy-btn,.service-card .service-link-box .buy-btn{padding:6px 9px;font-size:10px;min-width:45px}
+.service-link-box{display:flex;align-items:center;gap:8px}
+.service-link-box .break{flex:1;min-width:0;font-size:10px;overflow-wrap:anywhere}
+.service-usage{font-size:11px;line-height:1.8;margin-bottom:8px;color:var(--muted)}
+.service-card [data-usage]{padding:7px 11px;font-size:10px}
+.service-card .service-details{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.service-card .service-details summary{font-size:11px}
+.service-card .service-config{margin-top:9px}
+.service-card .service-config pre{max-height:190px;overflow:auto;font-size:10px}
+.service-card .service-actions{display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:380px){.service-stats-grid{gap:5px}.service-stat{padding:8px 4px}.service-stat span{font-size:9px}.service-stat b{font-size:10px}}
+
 /* OneNet visual refresh */
 /* Compact home hero to bring services higher */
 .product-tags{margin-top:16px!important;gap:12px!important}.product-tag{padding:6px 14px!important}
@@ -202,13 +234,14 @@ const linkFor=x=>x.connection_link||x.subscription_url||(String(x.config||"").sp
 $("services-list").innerHTML=a.length?a.map(x=>{
 let rem=x.remaining_days===null?"نامشخص":num(x.remaining_days)+" روز";
 let link=linkFor(x),hasQR=isV2(link)||(/^https?:\/\//i.test(link)&&/v2ray|xray|sub/i.test(String(x.product_category||"")+" "+String(x.product_name_snapshot||"")));
-let creds=(x.username||x.password)?'<div class="credential-row"><span>نام کاربری</span><code>'+safe(x.username||"—")+'</code><button class="buy-btn" data-copy-user="'+x.id+'">کپی</button></div><div class="credential-row"><span>رمز عبور</span><code>'+safe(x.password||"—")+'</code><button class="buy-btn" data-copy-pass="'+x.id+'">کپی</button></div>':'';
-let connection=link?'<div class="service-link-row"><span class="muted">لینک اتصال / اشتراک</span><button class="buy-btn" data-copy-link="'+x.id+'">کپی لینک</button></div><div class="break" dir="ltr">'+safe(link)+'</div>':'';
-let config=x.config_available?'<div class="service-actions"><button data-copy-config="'+x.id+'">کپی کانفیگ</button>'+(hasQR?'<button data-qr="'+x.id+'">نمایش QR</button>':'')+'</div><pre>'+safe(x.config)+'</pre>':'<p class="muted">برای این سرویس کانفیگ متنی ذخیره نشده است.</p>';
 let serviceType=[x.product_name_snapshot,x.product_name,x.product_category,x.delivery_type,x.protocol].filter(Boolean).join(" ");
-let isOpenVPN=/open\\s*vpn|\\bovpn\\b/i.test(serviceType)||/\\.ovpn\\b/i.test(String(x.config||""));
-let openvpnGuide=isOpenVPN?'<div class="guide-note"><strong>🔐 دو روش اتصال OpenVPN</strong><br><b>روش اول – با فایل پروفایل:</b> فایل <b dir="ltr">.ovpn</b> همین سرویس را مثل قبل در OpenVPN Connect وارد کن.<br><b>روش دوم – بدون فایل پروفایل:</b> در OpenVPN Connect آدرس زیر را وارد کن:<br><b dir="ltr">ovi.1smart1.in</b><br>اگر برنامه اطلاعات ورود خواست، نام کاربری و رمز همین سرویس را وارد کن.</div>':"";
-return '<article class="card service-card" id="service-'+x.id+'"><div class="row"><strong>'+safe(x.product_name_snapshot||x.product_name||x.product_category||x.delivery_type||"سرویس OneNet")+'</strong><span class="status">'+safe(status(x.status))+'</span></div><div class="date-pair">'+dateBox("تاریخ خرید",x.purchase_date||x.created_at,"purchase")+dateBox("تاریخ انقضا",x.expires_at,"expiry")+'</div><div class="service-meta">مدت: '+safe(x.days??"—")+' روز · زمان باقی‌مانده: <b>'+safe(rem)+'</b></div>'+creds+connection+openvpnGuide+'<div class="service-meta" id="usage-'+x.id+'">مصرف حجم: برای دریافت وضعیت، دکمه را بزن.</div><button class="buy-btn" data-usage="'+x.id+'">بروزرسانی مصرف و حجم باقی‌مانده</button><details><summary>مشاهده اطلاعات اتصال</summary><div class="service-config">'+config+'<div id="qr-'+x.id+'" class="qr-box" hidden></div></div></details></article>'
+let isOpenVPN=/open\s*vpn|\bovpn\b/i.test(serviceType)||/\.ovpn\b/i.test(String(x.config||""));
+let volume=serviceVolume(x.product_name_snapshot||x.product_name||"");
+let creds=(x.username||x.password)?'<section class="service-section"><h4>اطلاعات ورود</h4>'+(x.username?'<div class="credential-row"><span>نام کاربری</span><code>'+safe(x.username)+'</code><button class="buy-btn" data-copy-user="'+x.id+'">کپی</button></div>':'')+(x.password?'<div class="credential-row"><span>رمز عبور</span><code>'+safe(x.password)+'</code><button class="buy-btn" data-copy-pass="'+x.id+'">کپی</button></div>':'')+'</section>':'';
+let connection=link?'<section class="service-section"><h4>لینک اتصال</h4><div class="service-link-box"><span class="break" dir="ltr">'+safe(link)+'</span><button class="buy-btn" data-copy-link="'+x.id+'">کپی لینک</button></div></section>':'';
+let config=x.config_available?'<div class="service-actions"><button class="buy-btn" data-copy-config="'+x.id+'">کپی کانفیگ</button>'+(hasQR?'<button class="buy-btn" data-qr="'+x.id+'">نمایش QR</button>':'')+'</div><pre>'+safe(x.config)+'</pre>':'<p class="muted">کانفیگ متنی برای این سرویس ثبت نشده است.</p>';
+let openvpnGuide=isOpenVPN?'<section class="service-section"><h4>راهنمای اتصال OpenVPN</h4><p>روش اول: فایل پروفایل <b dir="ltr">.ovpn</b> را در OpenVPN Connect وارد کن.</p><p>روش دوم: آدرس <code dir="ltr">ovi.1smart1.in</code> را در بخش Import Profile / URL وارد کن. در صورت درخواست، نام کاربری و رمز همین سرویس را بزن.</p></section>':"";
+return '<article class="card service-card" id="service-'+x.id+'"><div class="service-card-head"><strong>'+safe(x.product_name_snapshot||x.product_name||x.product_category||x.delivery_type||"سرویس OneNet")+'</strong><span class="status">'+safe(status(x.status))+'</span></div><div class="date-pair">'+dateBox("تاریخ خرید",x.purchase_date||x.created_at,"purchase")+dateBox("تاریخ انقضا",x.expires_at,"expiry")+'</div><div class="service-stats-grid"><div class="service-stat"><span>حجم سرویس</span><b>'+safe(volume||"—")+'</b></div><div class="service-stat"><span>مدت سرویس</span><b>'+safe(x.days??"—")+' روز</b></div><div class="service-stat"><span>زمان باقی‌مانده</span><b>'+safe(rem)+'</b></div></div>'+creds+connection+openvpnGuide+'<section class="service-section"><h4>مصرف اینترنت</h4><div class="service-usage" id="usage-'+x.id+'">برای مشاهده مصرف، دکمه زیر را بزن.</div><button class="buy-btn" data-usage="'+x.id+'">به‌روزرسانی مصرف</button></section><details class="service-details"><summary>اطلاعات فنی و کانفیگ</summary><div class="service-config">'+config+'<div id="qr-'+x.id+'" class="qr-box" hidden></div></div></details></article>'
 }).join(""):'<div class="empty">سرویسی برای نمایش وجود ندارد.</div>';
 const paintAccountServices=()=>{let q=String($("account-service-search")?.value||"").trim().toLocaleLowerCase(),matches=a.filter(x=>!q||JSON.stringify(x).toLocaleLowerCase().includes(q));$("account-services-list").innerHTML=matches.length?matches.map(x=>'<div class="item"><div class="symbol">◈</div><div class="grow"><strong>'+safe(x.product_name_snapshot||x.product_name||x.product_category||"سرویس OneNet")+'</strong><small>نام کاربری: '+safe(x.username||"ثبت نشده")+' · وضعیت: '+safe(status(x.status))+'</small><small>انقضا: '+safe(x.expires_at||"نامشخص")+'</small></div><button class="buy-btn" data-open-service="'+safe(x.id)+'">مشاهده</button></div>').join(""):'<div class="empty">'+(a.length?"سرویسی با این مشخصات پیدا نشد.":"سرویسی برای نمایش وجود ندارد.")+'</div>';$("account-services-list").querySelectorAll("[data-open-service]").forEach(b=>b.onclick=()=>{go("home");setTimeout(()=>{let el=$("service-"+b.dataset.openService);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.style.outline="2px solid #36e0dc";setTimeout(()=>el.style.outline="",1800)}},180)});};paintAccountServices();$("services-list").querySelectorAll("[data-copy-link]").forEach(b=>b.onclick=()=>copyValue(linkFor(a.find(x=>String(x.id)===b.dataset.copyLink))));
 $("services-list").querySelectorAll("[data-copy-config]").forEach(b=>b.onclick=()=>copyValue((a.find(x=>String(x.id)===b.dataset.copyConfig)||{}).config));
