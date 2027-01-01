@@ -19,7 +19,52 @@ button,input{font:inherit}.guide-note{margin:10px 0 14px;padding:12px 14px;borde
 #service-categories[hidden],#category-products-head[hidden],#search[hidden],#products[hidden]{display:none!important}
 
 .category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 16px}.category-tile{min-width:0;display:flex;align-items:center;gap:9px;text-align:right;padding:11px 10px;border:1px solid #5486ad66;border-radius:14px;background:linear-gradient(145deg,#153650,#0d2238);color:var(--text)}.category-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;background:#0c5060;color:#6ce8df;font-size:19px}.category-copy{flex:1;min-width:0}.category-copy b,.category-copy small{display:block}.category-copy b{font-size:12px;line-height:1.5}.category-copy small{font-size:9px;color:var(--muted);line-height:1.5;margin-top:2px}.category-products-head{display:flex;align-items:center;gap:12px;margin:10px 0}.category-back{border:1px solid var(--line);border-radius:9px;background:#102943;color:#a9f5e9;padding:6px 9px;font-size:10px}.product-compact{padding:11px 12px;border:1px solid #5486ad66;border-radius:14px;background:linear-gradient(145deg,#132f49,#0c2035);min-width:0}.product-main{display:flex;align-items:center;justify-content:space-between;gap:10px}.product-name{font-size:13px;font-weight:700;min-width:0;overflow-wrap:anywhere}.product-buy{padding:7px 12px;font-size:11px;flex:none}.product-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.product-spec{min-width:0;min-height:48px;padding:6px 5px;text-align:center;border:1px solid #5685a755;border-radius:9px;background:#0b2238;display:flex;flex-direction:column;justify-content:center;gap:2px}.product-spec small{font-size:9px;color:var(--muted);line-height:1.4}.product-spec b{font-size:10px;color:#d9f6f1;line-height:1.5;overflow-wrap:anywhere}.product-spec:last-child b{color:#8ce9d9}@media(max-width:360px){.category-grid{gap:7px}.category-tile{padding:9px 7px;gap:6px}.category-icon{width:30px;height:30px}.category-copy b{font-size:11px}.product-specs{gap:4px}.product-spec{padding:5px 2px}.product-spec b{font-size:9px}}
-/* Home services shortcut and clean category tiles */\n.home-services-shortcut{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:13px 14px;margin:12px 0 18px;border:1px solid #5486ad66;border-radius:14px;background:linear-gradient(145deg,#153650,#0d2238);color:var(--text);cursor:pointer}.home-services-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:11px;background:#0c5060;color:#6ce8df;font-size:20px}.home-services-copy{flex:1;min-width:0}.home-services-copy b,.home-services-copy small{display:block}.home-services-copy b{font-size:13px}.home-services-copy small{font-size:10px;color:var(--muted);margin-top:3px}.home-services-arrow{font-size:18px;color:#8ce9e2}\n.home-services-shortcut{width:100%;min-height:44px;display:flex;align-items:center;gap:9px;text-align:right;padding:7px 10px;margin:8px 0 14px;border:1px solid #315b70;border-radius:10px;background:#102a40;color:var(--text);cursor:pointer;box-shadow:none}.home-services-icon{width:27px;height:27px;flex:none;display:grid;place-items:center;border-radius:8px;background:#12495a;color:#75e5dc;font-size:15px}.home-services-label{flex:1;min-width:0;font-size:12px;font-weight:650;line-height:1.4}.home-services-arrow{font-size:14px;color:#83dcd4;line-height:1}\n/* OneNet visual refresh */
+/* Home services shortcut styled like the category tiles */
+button.home-services-shortcut{
+  box-sizing:border-box;
+  width:100%;
+  min-height:58px;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  padding:10px 12px;
+  margin:10px 0 16px;
+  text-align:right;
+  border:1px solid #5486ad66;
+  border-radius:14px;
+  background:linear-gradient(145deg,#153650,#0d2238);
+  color:var(--text);
+  box-shadow:none;
+  cursor:pointer;
+}
+.home-services-shortcut .home-services-icon{
+  width:36px;
+  height:36px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:#0c5060;
+  color:#6ce8df;
+  font-size:18px;
+}
+.home-services-shortcut .home-services-label{
+  flex:1;
+  min-width:0;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.5;
+  text-align:right;
+}
+.home-services-shortcut .home-services-arrow{
+  flex:none;
+  font-size:16px;
+  color:#8ce9e2;
+  line-height:1;
+}
+/* OneNet visual refresh */
 /* Compact home hero to bring services higher */
 .product-tags{margin-top:16px!important;gap:12px!important}.product-tag{padding:6px 14px!important}
 .product-tags{display:flex;flex-wrap:wrap;gap:9px;margin:9px 0 7px}.product-tag{display:inline-flex;align-items:center;padding:5px 12px;border-radius:10px;font-size:12px;font-weight:700;min-width:72px;justify-content:center}.product-tag.unlimited{background:#123d3a;border:1px solid #35c9a0;color:#8cf0ca}.product-tag.volume{background:#173653;border:1px solid #4d9cdb;color:#a8d9ff}
